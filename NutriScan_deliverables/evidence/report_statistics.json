@@ -1,0 +1,79 @@
+{
+  "scope": "all_six",
+  "paired_calorie_mae": {
+    "cafe1": {
+      "images": 646,
+      "clusters": 80,
+      "joint_minus_released": {
+        "delta_kcal": 10.425169802400369,
+        "lower95": 4.407251492373686,
+        "upper95": 16.339529058023373
+      },
+      "joint_minus_n5k": {
+        "delta_kcal": -2.272935501547987,
+        "lower95": -4.71208941917962,
+        "upper95": 0.5870557957526638
+      }
+    },
+    "cafe2": {
+      "images": 226,
+      "clusters": 32,
+      "joint_minus_released": {
+        "delta_kcal": -2.56303280388035,
+        "lower95": -12.323872024346926,
+        "upper95": 8.492172635045787
+      },
+      "joint_minus_n5k": {
+        "delta_kcal": 0.1286510994070789,
+        "lower95": -3.6482228037877795,
+        "upper95": 4.392157822360722
+      }
+    },
+    "dfood": {
+      "images": 651,
+      "clusters": 10,
+      "joint_minus_resnet_dfood": {
+        "delta_kcal": -10.21236904309212,
+        "lower95": -15.28859125025272,
+        "upper95": -5.717509363316645
+      },
+      "joint_minus_n5k": {
+        "delta_kcal": -63.47877112135177,
+        "lower95": -69.94664888094289,
+        "upper95": -58.441960818509486
+      }
+    },
+    "dfood_clean": {
+      "images": 472,
+      "clusters": 10,
+      "joint_minus_resnet_dfood": {
+        "delta_kcal": -8.243351652617134,
+        "lower95": -14.215275611700548,
+        "upper95": -2.557538044217251
+      },
+      "joint_minus_n5k": {
+        "delta_kcal": -55.040211864406785,
+        "lower95": -62.453637074235104,
+        "upper95": -48.47403069949124
+      }
+    }
+  },
+  "dfood_clean_joint": {
+    "one_food": {
+      "images": 381,
+      "mean_true_kcal": 147.43543307086614,
+      "mean_true_mass_g": 140.5721784776903,
+      "calorie_mae": 31.890656167979003,
+      "mass_mae_g": 1.5538057742782152,
+      "exact_mass_count": 317
+    },
+    "multiple_foods": {
+      "images": 91,
+      "mean_true_kcal": 563.2886813186813,
+      "mean_true_mass_g": 548.3516483516484,
+      "calorie_mae": 103.51857142857143,
+      "mass_mae_g": 27.285714285714285,
+      "exact_mass_count": 1
+    }
+  }
+}

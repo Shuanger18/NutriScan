@@ -2,6 +2,8 @@
 
 输入一张 RGB 餐图，估计整盘热量（kcal）、重量、蛋白质、碳水和脂肪（g）。项目比较了作者发布的 ResNet-50、Qwen 整盘估算，以及先识别食物、估计克数再查营养表的路线。
 
+小组协作可从[技术报告初稿](REPORT.md)开始。第 4、5 节给出同图比较和五项误差，第 6、7 节分析估重、遮秤与深度实验，第 8 节列出分工、演示步骤和 10 分钟汇报安排。[下载可编辑 Word 版](https://raw.githubusercontent.com/YuryLee/NutriScan/main/NutriScan_deliverables/NutriScan-report.docx)
+
 ## 三个测试集的结果
 
 下表为热量平均绝对误差（MAE，kcal），越低越好。同一列的六种方法使用完全相同的图片。最后一列是 DFood-TJ 原始评估区的去重子集。
