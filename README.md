@@ -2,6 +2,16 @@
 
 输入一张 RGB 餐图，估计整盘热量（kcal）、重量、蛋白质、碳水和脂肪（g）。项目比较了作者发布的 ResNet-50、Qwen 整盘估算，以及先识别食物、估计克数再查营养表的路线。
 
+[![NutriScan 项目短片封面，点击下载 1080p 视频](NutriScan_deliverables/NutriScan-cover.jpg)](https://github.com/YuryLee/NutriScan/releases/download/showcase-v1/NutriScan-intro-1080p.mp4)
+
+**[下载单文件网页](https://github.com/YuryLee/NutriScan/releases/download/showcase-v1/NutriScan.html) · [1080p 短片（76 秒）](https://github.com/YuryLee/NutriScan/releases/download/showcase-v1/NutriScan-intro-1080p.mp4) · [网页源码](docs/) · [全部下载与剪辑素材](https://github.com/YuryLee/NutriScan/releases/tag/showcase-v1)**
+
+下载后双击 `NutriScan.html` 即可离线体验。克隆仓库后也可以直接打开 `docs/index.html`。先猜一餐的热量，再用 5 张样例餐照切换 6 种方法，查看保存的预测与真实标注，并比较三个测试集上的误差。
+
+要上传自己的照片，请下载[本地推理演示包](https://github.com/YuryLee/NutriScan/releases/download/showcase-v1/NutriScan_demo.zip)，按包内说明运行 Python 服务。新图由作者发布的 ResNet-50 估算，首次运行需准备模型权重。
+
+## 小组报告
+
 小组协作可从[技术报告初稿](REPORT.md)开始。第 4、5 节给出同图比较和五项误差，第 6、7 节分析估重、遮秤与深度实验，第 8 节列出分工、演示步骤和 10 分钟汇报安排。[下载可编辑 Word 版](https://raw.githubusercontent.com/YuryLee/NutriScan/main/NutriScan_deliverables/NutriScan-report.docx)
 
 ## 三个测试集的结果
@@ -37,4 +47,4 @@ Nutrition5k 两个食堂使用实测距离，DFood-TJ 中餐使用从同一照�
 | FoodLMM、NutriVisRAG、两步估算、CalorieLLaVA 相关对照、DietAI24 本地移植 | [五条路线及各自的复现条件](NutriScan_VLM/published_inference/README.md) · [指标 CSV](NutriScan_VLM/published_inference/comparison/metrics.csv) |
 | 历史 3B、逐食材及跨域结果 | [配对指标](NutriScan_deliverables/evidence/metrics.csv) · [复算脚本](NutriScan_deliverables/evidence/build_metrics.py) |
 
-数据准备、固定模型版本、零样本与微调命令及评分顺序见运行说明。仓库保存代码、公开索引、实验所用的小型配置与汇总指标。图片、原始标签、逐图推理输出和模型权重在运行时从相应来源准备或生成。[运行说明](RUNNING.md)
+数据准备、固定模型版本、零样本与微调命令及评分顺序见[运行说明](RUNNING.md)。仓库保存代码、公开索引、小型配置、汇总指标和展示页所选的餐照与预测。完整实验数据、逐图推理结果和模型权重在运行时准备或生成。

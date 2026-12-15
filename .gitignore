@@ -96,3 +96,11 @@ rerun*/
 !NutriScan_VLM/rgbd_chinese/paired_effects.csv
 !NutriScan_VLM/rgbd_chinese_lora/metrics.json
 !NutriScan_baseline/rgbd_chinese/metrics.json
+
+# Public showcase samples, embedded downloads and README cover
+!/docs/assets/*.webp
+!/docs/assets/relative-depth.png
+!/docs/files/NutriScan-intro.mp4
+!/docs/files/NutriScan_demo.zip
+!/docs/files/NutriScan-metrics.csv
+!/NutriScan_deliverables/NutriScan-cover.jpg
