@@ -15,7 +15,14 @@ KEY = os.environ.get("NUTRISCAN_API_KEY", "")
 MAX_BYTES = 10 * 1024 * 1024
 DISH_REGIONS = os.environ.get("NUTRISCAN_DISH_REGIONS") == "1"
 FIELDS = ("calories", "mass", "protein", "carbs", "fat")
+# In the repository, share the showcase's original logo and typeface.
+BRAND = Path(__file__).resolve().parent.parent / "docs" / "assets"
+if not (BRAND / "mark.svg").is_file():
+    BRAND = STATIC
+
 ASSETS = {
+    "/mark.svg": (BRAND / "mark.svg", "image/svg+xml"),
+    "/dm.woff2": (BRAND / "dm.woff2", "font/woff2"),
     "/hero.png": ("hero.png", "image/png"),
     "/fruit.png": ("fruit.png", "image/png"),
     "/meal.png": ("meal.png", "image/png"),

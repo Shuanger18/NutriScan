@@ -16,7 +16,74 @@ let busy = false;
 let configured = false;
 let localModel = false;
 
+const ring = document.querySelector('#macro-ring');
+const macroChoices = [...document.querySelectorAll('.macro-choice')];
+const shareText = document.querySelector('#share-text');
+const shareHelp = document.querySelector('#share-help');
+const shareMethod = document.querySelector('#share-method');
+const macroKeys = ['protein', 'carbs', 'fat'];
+let breakdown = [];
+let selectedMacro = -1;
+
+function selectMacro(index) {
+  selectedMacro = index;
+  const selected = breakdown[index];
+  macroChoices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  ring.dataset.active = selected?.key || 'all';
+  ring.querySelector('span').textContent = selected ? selected.percent : '供能比';
+  shareText.textContent = selected
+    ? selected.name + '供能约 ' + selected.kcal + ' kcal，占 ' + selected.percent
+    : '点击营养素或圆环，查看各项供能';
+}
+
+macroChoices.forEach((button, i) => {
+  button.addEventListener('click', () => selectMacro(i === selectedMacro ? -1 : i));
+});
+
+ring.addEventListener('click', event => {
+  const rect = ring.getBoundingClientRect();
+  const x = event.clientX - rect.left - rect.width / 2;
+  const y = event.clientY - rect.top - rect.height / 2;
+  if (event.detail && Math.hypot(x, y) >= rect.width * .38) {
+    const turn = (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1;
+    selectMacro(breakdown.findIndex(item => turn < item.end));
+  } else {
+    selectMacro(selectedMacro === 2 ? -1 : selectedMacro + 1);
+  }
+});
+
+shareHelp.addEventListener('click', () => {
+  shareMethod.hidden = !shareMethod.hidden;
+  shareHelp.setAttribute('aria-expanded', String(!shareMethod.hidden));
+  shareHelp.textContent = shareMethod.hidden ? '如何计算？' : '收起说明';
+});
+
+function showEnergyShares(data) {
+  const energy = macroKeys.map((key, i) => data?.[key] * (i === 2 ? 9 : 4));
+  const total = energy.reduce((sum, value) => sum + value, 0);
+  const usable = total > 0 && macroKeys.every(key => Number.isFinite(data[key]) && data[key] >= 0);
+  ring.classList.remove('reveal');
+  ring.hidden = document.querySelector('#energy-detail').hidden = !usable;
+  let cumulative = 0;
+  breakdown = macroKeys.map((key, i) => {
+    cumulative += energy[i];
+    const percent = usable ? (100 * energy[i] / total).toFixed(1) + '%' : '';
+    const name = macroChoices[i].textContent;
+    macroChoices[i].disabled = !usable;
+    document.getElementById(key + '-share').textContent = percent;
+    return { key, name, percent, kcal: energy[i].toFixed(1), end: usable ? cumulative / total : 0 };
+  });
+  selectMacro(-1);
+  if (!usable) return;
+  ring.style.setProperty('--protein-end', breakdown[0].end * 100 + '%');
+  ring.style.setProperty('--carbs-end', breakdown[1].end * 100 + '%');
+  ring.setAttribute('aria-label', '切换供能详情，' + breakdown.map(item => item.name + item.percent).join('，'));
+  void ring.offsetWidth;
+  ring.classList.add('reveal');
+}
+
 function render(data, demo = false) {
+  showEnergyShares(data);
   for (const field of fields) {
     document.getElementById(field).textContent = Number.isFinite(data?.[field])
       ? data[field].toLocaleString('zh-CN', { maximumFractionDigits: 1 })
@@ -382,6 +449,13 @@ async function refreshHistory() {
       label.append(date);
       const calories = document.createElement('strong');
       calories.textContent = `${record.data.calories.toLocaleString('zh-CN', { maximumFractionDigits: 1 })} kcal`;
+      if (record.file) {
+        const thumbnail = new Image();
+        thumbnail.alt = '';
+        thumbnail.src = URL.createObjectURL(record.file);
+        thumbnail.onload = thumbnail.onerror = () => URL.revokeObjectURL(thumbnail.src);
+        row.append(thumbnail);
+      }
       row.append(label, calories);
       row.disabled = busy;
       row.addEventListener('click', async () => {
@@ -545,11 +619,14 @@ example.addEventListener('click', loadExample);
 
 const welcome = document.querySelector('.welcome');
 const home = document.querySelector('#home');
-welcome.addEventListener('click', () => {
+welcome.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  const view = button?.id === 'welcome-history' ? historyView
+    : button?.id === 'welcome-compare' ? compareView : analysisView;
   document.body.classList.remove('at-home');
-  showView(analysisView);
+  showView(view);
   window.scrollTo(0, 0);
-  analysisTab.focus({ preventScroll: true });
+  document.querySelector('.brand [aria-current]').focus({ preventScroll: true });
 });
 home.addEventListener('click', () => {
   document.body.classList.add('at-home');
